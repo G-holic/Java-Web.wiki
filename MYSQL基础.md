@@ -249,6 +249,144 @@ Welcome to the Java-Web
 			* and 或 &&
 			* or 或 ||
 			* not 或 !
+
+
+
+## DQL：查询语句
+	1.排序查询
+		* 语法：order by 子句
+			* order by 排序字段1 排序方式1, 排序字段2 排序方式2,....
+		
+		* 排序方式：
+			* ASC：升序（默认的）。
+			* DESC:降序。
+			
+		* 注意：
+			* 如果有多个排序条件，则当前边的条件值一样时，才会判断第二条件。 
+			
+	2.聚合函数：将一列数据作为一个整体，进行纵向的计算。
+		1.count：计算个数
+			1.一般选择非空的列：主键
+			2.count(*)
+		2.max：计算最大值
+		3.min：计算最小值
+		4.sum：计算和
+		5.avg：计算平均值
+		
+		
+		* 注意：聚合函数的计算，排除null值。
+			解决方案：
+				1.选择不包含非空的列进行计算
+				2. ifnull函数 
+				
+	3.分组查询：
+		1.语法：group by 分组字段;
+			例子：--按照性别分组，分别查询男、女同学的平均分，人数要求：分数低于70分的人，
+			不参与分组，分组之后，人数大于2人。
+				* select sex, avg(math),count(id) from student where math > 70 group by sex having count(id) > 2;
+							
+		2.注意：
+			1.分组之后查询的字段：分组字段、聚合函数
+			2.where 和 having 的区别？
+				1.where 在分组之前进行限定，如果不满足条件，则不参与分组。having 在分组之后进行
+				限定，如果不满足结果，则不会被查询出来。
+				2.where 后不可以跟聚合函数，having 可以进行聚合函数的判断。
+	4.分页查询
+		1.语法：limit 开始的索引，每页查询的条数；
+		2.公式：开始的索引 = （当前的页码 - 1） * 每页显示的条数
+			-- 每页显示3条记录
+			
+			select * from student limit 0,3 --第一页
+			
+			select * from student limit 3,3 --第二页
+			
+			select * from student limit 6,3 --第三页
+			
+		3.limit是一个MYSQL“方言”
+
+
+## 约束
+	* 概念：对表中的数据进行限定，保证数据的正确性、有效性和完整性。
+	* 分类：
+		1.主键约束：primary key
+		2.非空约束：not null
+		3.唯一约束：unique
+		4.外键约束：foreign key
+		
+	* 非空约束：not null
+		1.创建表的时候添加约束 
+			* create table student(
+				id int，
+				name varchar(20) not null  --name为非空
+			  );
+		2.创建表后，添加非空约束
+			* alter table student modify name varchar(20) not null;
+		3.删除非空约束
+			* alter table student modify name varchar(20);
+			
+	* 唯一约束：unique，某一列的值不能重复
+		1.注意：
+			*唯一约束可以有null值，但是只能有一条记录为null
+		2.在创建表时，添加唯一约束
+			create table student(
+				id int,
+				phone_number varchar(20) unique -- 手机号
+			);
+		3.删除唯一约束
+			alter table student drop index phone_number;
+		4.在创建完后，添加唯一约束
+			alter table student modify phone_number varchar(20) unique;
+			
+	* 主键约束：primary key。
+		1.注意：
+			1.含义：非空且唯一
+			2.一张表只能有一个字段为主键
+			3.主键就是表中记录的唯一标识
+			
+		2.在创建表时，添加主键约束
+			create table student(
+				id int primary key,-- 给id添加主键约束
+				neme varchar(20)
+			);
+		3.删除主键
+			-- 错误 alter table student modify id int;
+			-- 正确 alter1 table student drop primary key;
+		4.创建完表后，添加主键
+			alter table student modify id int primary key;
+		
+		5.自动增长：
+			1.概念：如果某一列是数值类型的，使用auto_increment 可以完成值自动增长
+			2.在创建表时，添加主键约束，并且完成主键自增长
+				create table student(
+					id int primary key auto_increment,-- 给id添加主键约束并自增长
+					name varchar(20)
+				);
+			3.删除自增长
+				alter table student modify id int;
+			4.添加自增长
+				alter table student modify id int auto_increment;
+	
+	* 外键约束：foreign key,让表与表产生关系，从而保证数据的正确性。
+		1. 在创建表时，可以添加外键
+			* 语法：
+				create table 表名(
+					....
+					外键列
+					constraint 外键名称 foreign key 外键列名称 reference 主表名称(主表列名称)
+				); 
+		2.删除外键
+			alter table 表名 drop foreign key 外键名称;
+		
+		3.创建表之后，添加外键
+			alter table 表名 add constraint 外键名称 foreign key (外键字段名称) reference 主表名称(主表列名称);
+		
+		4.级联操作
+		1.添加级联操作
+			语法：alter table 表名 add constraint 外键名称
+					foreign key (外键字段名) reference 主表名称(主表列名称) on update cascade on delete cascade;
+		2.分类：
+			1.级联更新：on update cascade
+			2.级联删除：on delete cascade(很大问题，谨慎使用)
 			
 		
 			
