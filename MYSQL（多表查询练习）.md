@@ -4,9 +4,9 @@
 	select * from emp ;
 	select * from job j ;
 	select * from salarygrade s ;
--- 需求：
+## 需求：
 
--- 1.查询所有员工信息，查询员工编号，员工姓名，工资，职务名称，职务描述。
+## 1.查询所有员工信息，查询员工编号，员工姓名，工资，职务名称，职务描述。
 	/**
 	 * 分析：
 	 * 		1.员工信息，员工编号，员工姓名，工资，需要查询emp表	职务名称，职务描述 需要查询job表。
@@ -22,7 +22,7 @@
 			emp e ,	job j 
 	where 
 			e.job_id = j.id ;
--- 2.查询员工编号，员工姓名，工资，职务名称，职务描述，部门名称，部门位置
+## 2.查询员工编号，员工姓名，工资，职务名称，职务描述，部门名称，部门位置
 	/*
 	 * 		分析：
 	 * 			1.员工编号，员工姓名，工资emp。职务名称，职务描述 job。 部门名称，部门位置 dept。
@@ -40,7 +40,7 @@
 			dept d ,emp e  ,job j 
 	where 
 			e.dept_id =d.id and e.job_id = j.id ;
--- 3.查询员工姓名，工资，工资等级
+## 3.查询员工姓名，工资，工资等级
 	/*
 	 * 分析：
 	 * 		1.员工姓名，工资 emp。工资等级 salarygrade
@@ -55,7 +55,7 @@
 			emp e ,salarygrade s 
 	where 
 			e.salary between s.losalary and s.hisalary ;
--- 4.查询员工姓名，工资，职务名称，职务描述，部门名称，部门位置，工资等级
+## 4.查询员工姓名，工资，职务名称，职务描述，部门名称，部门位置，工资等级
 	/*
 	 * 分析：
 	 * 		1.员工姓名，工资 emp。职务名称，职务描述 job。部门名称，部门位置 dept。工资等级 salarygrade。
@@ -73,7 +73,7 @@
 			emp e ,job j ,dept d ,salarygrade s 
 	where 
 			e.job_id = j.id and e.dept_id = d.id and e.salary between s.losalary and s.hisalary ;
--- 5.查询出部门编号，部门名称，部门位置，部门人数
+## 5.查询出部门编号，部门名称，部门位置，部门人数
 	/*
 	 * 分析：
 	 * 		1.部门编号，部门名称，部门位置dept。 部门人数 emp。
@@ -91,7 +91,7 @@
 					group by dept_id ) t1
 	where 
 			d.id =t1.dept_id ;
--- 6.查询所有员工的姓名及其直接上级的姓名，没有领导的员工也需要查询
+## 6.查询所有员工的姓名及其直接上级的姓名，没有领导的员工也需要查询
 	/*
 	 * 分析：
 	 * 		1.员工的姓名 emp。 直接上级的姓名emp
