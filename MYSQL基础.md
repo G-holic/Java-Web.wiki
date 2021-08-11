@@ -195,6 +195,7 @@ Welcome to the Java-Web
 			2.如果要删除所有记录
 				1.delete from 表名；不推荐使用。有多少条记录就会执行多少次删除操作
 				2.TRUNCATE table 表名；推荐使用，效率更高 先删除表，然后再创建一张一样的表
+
 	3.修改数据：
 		* 语法：
 			* update 表名 set 列名1 = 值1, 列名2 = 值2 [where 条件]
